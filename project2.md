@@ -3,12 +3,13 @@ B+Tree
 
 ### 1. feature <hr>
 ##### 1.1. Insertion
-Insertion is a feature that inserts a key.
-View more detail, click here [insert](Function Detail)
+Insertion is a feature that inserts a key from B+Tree.
+View more detail, click here [insert](Function Detail#1-insert)
 - call path <hr/>
 ![insertionDiagram](uploads/4305db0cf643ed815a53b84051cb9f31/insertionDiagram.png)
 
 ##### 1.2. Deletion
+Deletion is a feature that deletes a key from B+Tree.
 - call path <hr/>
 ![deletionDiagram](uploads/96f44013198e484adf6d27d9328bb6b2/deletionDiagram.png)
 
