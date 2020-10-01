@@ -7,7 +7,7 @@ duplicate를 막기위해, [find](#13-find)함수를 쓰고 해당 키가 존재
 if (find(root, key, false) != NULL)
     return root;
 ```  
-그 후 트리가 없다면 start_new_tree함수를 실행시킵니다.
+그 후 트리가 없다면 [start_new_tree](#2)함수를 실행시킵니다.
 ```c
 if (root == NULL) 
     return start_new_tree(key, pointer);
