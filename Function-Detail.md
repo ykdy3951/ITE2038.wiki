@@ -2,7 +2,7 @@
 ## 1. insert
 이 함수는 B+Tree에 새로운 value값을 추가하는 함수입니다.  
 이 함수의 실행 과정은 다음과 같습니다.  
-duplicate를 막기위해, [find](Function Detail#13-find)함수를 쓰고 해당 키가 존재하면 root를 리턴합니다.  
+duplicate를 막기위해, [find](#13-find)함수를 쓰고 해당 키가 존재하면 root를 리턴합니다.  
 ```c
 if (find(root, key, false) != NULL)
     return root;
