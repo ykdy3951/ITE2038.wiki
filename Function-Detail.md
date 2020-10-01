@@ -7,20 +7,20 @@ duplicate를 막기위해, [find](#13-find)함수를 쓰고 해당 키가 존재
 if (find(root, key, false) != NULL)
     return root;
 ```  
-그 후 트리가 없다면 [start_new_tree](#2)함수를 실행시킵니다.
+그 후 트리가 없다면 [start_new_tree](#2-start_new_tree)함수를 실행시킵니다.
 ```c
 if (root == NULL) 
     return start_new_tree(key, pointer);
 ```  
 트리가 있다면 다음과 같은 2가지 경우로 나뉩니다.  
-리프노드에 value로 만든 record가 들어갈 공간이 있다면 insert_into_leaf함수를 
+리프노드에 value로 만든 record가 들어갈 공간이 있다면 [insert_into_leaf](#3-insert_into_leaf)함수를 
 ```c
 if (leaf->num_keys < order - 1) {
     leaf = insert_into_leaf(leaf, key, pointer);
     return root;
 }
 ```  
-그렇지 않다면 insert_into_leaf_after_splitting 함수를 실행시킵니다.
+그렇지 않다면 [insert_into_leaf_after_splitting](#4-insert_into_leaf_after_splitting) 함수를 실행시킵니다.
 ```c
 return insert_into_leaf_after_splitting(root, leaf, key, pointer);
 ```  
@@ -28,7 +28,7 @@ return insert_into_leaf_after_splitting(root, leaf, key, pointer);
 ## 2. start_new_tree
 새 Tree를 만드는 함수입니다.  
   
-make_leaf함수를 통해 새로운 노드를 생성하고 초기화 해주고 노드를 리턴합니다.  
+[make_leaf](#8-make_leaf)함수를 통해 새로운 노드를 생성하고 초기화 해주고 노드를 리턴합니다.  
 ```c
 node * root = make_leaf();
 root->keys[0] = key;
@@ -66,7 +66,7 @@ return leaf;
 ## 4. insert_into_leaf_after_splitting
 넣으려는 리프에 공간이 없는경우 split을 해서 키값을 넣는 경우입니다.  
   
-새로운 리프를 make_leaf함수를 이용해서 만들어준다.  
+새로운 리프를 [make_leaf](#8-make_leaf)함수를 이용해서 만들어준다.  
 ```c
 new_leaf = make_leaf();
 ```  
@@ -103,7 +103,7 @@ temp_pointers[insertion_index] = pointer;
 
 leaf->num_keys = 0;
 ```  
-cut함수를 이용해 split할 위치를 찾는다.  
+[cut](#12-cut)함수를 이용해 split할 위치를 찾는다.  
 ```c
 split = cut(order - 1);
 ```  
@@ -126,7 +126,7 @@ for (i = split, j = 0; i < order; i++, j++) {
 new_leaf->pointers[order - 1] = leaf->pointers[order - 1];
 leaf->pointers[order - 1] = new_leaf;
 ```  
-new_leaf와 leaf의 부모 노드를 insert_into_parent함수로 설정해준다.  
+new_leaf와 leaf의 부모 노드를 [insert_into_parent](#5-insert_into_parent)함수로 설정해준다.  
 ```c
 return insert_into_parent(root, leaf, new_key, new_leaf);
 ```  
@@ -134,7 +134,7 @@ return insert_into_parent(root, leaf, new_key, new_leaf);
 ## 5. insert_into_parent  
 splitting한 이후 자식노드들의 새 부모노드를 집어 넣어준다.  
   
-부모가 없으면 insert_into_new_root함수를 이용해 새로운 부모를 생성하고 자식들을 집어넣어준다.  
+부모가 없으면 [insert_into_new_root](#7-insert_into_new_root)함수를 이용해 새로운 부모를 생성하고 자식들을 집어넣어준다.  
 ```c
 if (parent == NULL)
     return insert_into_new_root(left, key, right);
@@ -143,12 +143,12 @@ if (parent == NULL)
 ```c
 left_index = get_left_index(parent, left);
 ```  
-만약 parent node에 자리가 있다면 insert_into_node함수를 이용해 parent key값과 right를 넣는다.  
+만약 parent node에 자리가 있다면 [insert_into_node](#11-insert_into_node)함수를 이용해 parent key값과 right를 넣는다.  
 ```c
 if (parent->num_keys < order - 1)
     return insert_into_node(root, parent, left_index, key, right);
 ```  
-자리가 없다면 다시 parent에 대해서 splitting을 한 후 집어 넣어준다.  
+자리가 없다면 다시 parent에 대해서 [insert_into_node_after_splitting](#6-insert_into_node_after_splitting)함수를 이용하여 splitting을 한 후 집어 넣어준다.  
 ```c
 return insert_into_node_after_splitting(root, parent, left_index, key, right);
 ```  
@@ -174,23 +174,23 @@ for (i = 0; i <= new_node->num_keys; i++) {
     child->parent = new_node;
 }
 ```  
-그 후 parent를 재설정하기 위해 insert_into_parent 함수를 실행한다.  
+그 후 parent를 재설정하기 위해 [insert_into_parent](#5-insert_into_parent) 함수를 실행한다.  
 
 ## 7. insert_into_new_root
 새로운 루트노드를 만들어서 left, right node들을 pointer에 연결하는 함수이다.  
   
-새로운 root를 만들 때에는 make_node함수를 이용한다.  
+새로운 root를 만들 때에는 [make_node](#9-make_node)함수를 이용한다.  
 
 ## 8. make_leaf
 새 leaf를 만드는 함수이다.  
   
-make_node함수를 이용해서 만든다.  
+[make_node](#9-make_node)함수를 이용해서 만든다.  
 
 ## 9. make_node  
 새로운 노드를 만들고 할당하고 초기화하는 함수이다.  
 
 ## 10. get_left_index
-insert_into_parent를 위해 right node를 left node와 같은 parent node에 연결 시키고, 새로운 parent key값을 넣기 위해 left node의 index를 찾는 것이다.  
+[insert_into_parent](#5-insert_into_parent)를 위해 right node를 left node와 같은 parent node에 연결 시키고, 새로운 parent key값을 넣기 위해 left node의 index를 찾는 것이다.  
 
 ```c
 int left_index = 0;
@@ -222,7 +222,7 @@ return root;
 ## 13. find
 키가 참조하는 레코드를 찾아서 반환하는 함수이다.  
   
-우선, 키 값이 위치할 법한 리프 노드를 find_leaf함수를 이용해서 찾는다.  
+우선, 키 값이 위치할 법한 리프 노드를 [find_leaf](#14-find_leaf)함수를 이용해서 찾는다.  
 ```c 
 node * c = find_leaf( root, key, verbose ); 
 ```  
@@ -269,12 +269,12 @@ while (!c->is_leaf) {
 ## 15. delete
 키값을 제거하는 함수이다.  
   
-해당 키값이 Tree에 있는 지 확인하기 위해 find와 find_leaf함수를 사용한다.
+해당 키값이 Tree에 있는 지 확인하기 위해 [find](#13-find)와 [find_leaf](#14-find_leaf)함수를 사용한다.
 ```c
 key_record = find(root, key, false);
 key_leaf = find_leaf(root, key, false);
 ```  
-없으면 root를 리턴하고 키값이 존재하면 키값을 지우기 위해 delete_entry함수를 실행한다.  
+없으면 root를 리턴하고 키값이 존재하면 키값을 지우기 위해 [delete_entry](#16-delete_entry)함수를 실행한다.  
 ```c
 if (key_record != NULL && key_leaf != NULL) {
     root = delete_entry(root, key_leaf, key, key_record);
@@ -285,21 +285,21 @@ if (key_record != NULL && key_leaf != NULL) {
 ## 16. delete_entry
 entry를 B+ tree에서 삭제하고 다시 정렬해주는 함수이다.  
   
-삭제할 대상이 존재하는 node에서 remove_entry_from_node함수를 이용해 key값과 pointer를 해당 node에서 제거한다.  
+삭제할 대상이 존재하는 node에서 [remove_entry_from_node](#17-remove_entry_from_node)함수를 이용해 key값과 pointer를 해당 node에서 제거한다.  
 ```c
 n = remove_entry_from_node(n, key, pointer);
 ```
-제거하려는 대상이 root이면 root를 다시 설정한다.  
+제거하려는 대상이 root이면 [adjust_root](#18-adjust_root) 함수를 이용해 root를 다시 설정한다.  
 ```c
 if (n == root) 
     return adjust_root(root);
 ```  
-노드의 최소 키값을 cut함수를 이용해서 찾는다. (order가 어떤 값인지 모르므로)
+노드의 최소 키값을 [cut](#12-cut)함수를 이용해서 찾는다. (order가 어떤 값인지 모르므로)
 ```c
 min_keys = n->is_leaf ? cut(order - 1) : cut(order) - 1;
 ```  
 최소 키값이 이상의 키들이 있다면 그대로 root를 리턴하면 되지만, 만약 그렇지 않다면 neighbor들과 합쳐야한다.  
-get_neighbor_index함수를 이용해서 neighbor의 index를 가져오고 n과 neighbor을 양쪽 pointer으로 가지는 부모의 인덱스와 값을 가져온다.  
+[get_neighbor_index](#19-get_neighbor_index)함수를 이용해서 neighbor의 index를 가져오고 n과 neighbor을 양쪽 pointer으로 가지는 부모의 인덱스와 값을 가져온다.  
 ```c
 neighbor_index = get_neighbor_index( n );
 k_prime_index = neighbor_index == -1 ? 0 : neighbor_index;
@@ -307,11 +307,11 @@ k_prime = n->parent->keys[k_prime_index];
 neighbor = neighbor_index == -1 ? n->parent->pointers[1] : 
     n->parent->pointers[neighbor_index];
 ```
-만약에 neighbor의 키 갯수와 node의 키 갯수의 합이 허용량을 넘지 않을 경우 merge를 위해 coalesce_nodes 함수를 실행한다.  
+만약에 neighbor의 키 갯수와 node의 키 갯수의 합이 허용량을 넘지 않을 경우 merge를 위해 [coalesce_nodes](#20-coalesce_nodes) 함수를 실행한다.  
 ```c
 return coalesce_nodes(root, n, neighbor, neighbor_index, k_prime);
 ```  
-허용량을 넘기면 재분배를 위해 redistribute_nodes함수를 실행한다.  
+허용량을 넘기면 재분배를 위해 [redistribute_nodes](#21-redistribute_nodes)함수를 실행한다.  
 ```c
 return redistribute_nodes(root, n, neighbor, neighbor_index, k_prime_index, k_prime);
 ```  
@@ -389,7 +389,7 @@ for (i = neighbor_insertion_index, j = 0; j < n->num_keys; i++, j++) {
 }
 neighbor->pointers[order - 1] = n->pointers[order - 1];
 ```  
-부모에 있는 제거될 키값도 제거하기 위해 delete_entry를 호출한다.  
+부모에 있는 제거될 키값도 제거하기 위해 [delete_entry](#16-delete_entry)를 호출한다.  
 ```c
 root = delete_entry(root, n->parent, k_prime, n);
 ```  
