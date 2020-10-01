@@ -1,7 +1,7 @@
 # Welcome to B+Tree
 B+Tree
 
-## 1. feature <hr>
+## 1. feature
 #### 1.1. Insertion
 Insertion is a feature that inserts a key from B+Tree.  
 View more detail, click here [insert](Function Detail#1-insert)
@@ -19,6 +19,6 @@ View more detail, click here [insert](Function Detail#15-delete)
 #### 1.4. Split
 - Split은 함수에서 구현되었다. 
 
-## 2. design <hr>
+## 2. design 
 
 ## 3. sources
