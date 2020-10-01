@@ -131,7 +131,7 @@ new_leaf와 leaf의 부모 노드를 insert_into_parent함수로 설정해준다
 return insert_into_parent(root, leaf, new_key, new_leaf);
 ```  
 
-## 6. insert_into_parent  
+## 5. insert_into_parent  
 splitting한 이후 자식노드들의 새 부모노드를 집어 넣어준다.  
   
 부모가 없으면 insert_into_new_root함수를 이용해 새로운 부모를 생성하고 자식들을 집어넣어준다.  
@@ -153,15 +153,15 @@ if (parent->num_keys < order - 1)
 return insert_into_node_after_splitting(root, parent, left_index, key, right);
 ```  
 
-## 7. insert_into_new_root
+## 6. insert_into_new_root
 새로운 루트노드를 만들어서 left, right node들을 pointer에 연결하는 함수이다.  
   
 새로운 root를 만들 때에는 make_node함수를 이용한다.  
 
-## 8. make_node  
+## 7. make_node  
 새로운 노드를 만들고 할당하고 초기화하는 함수이다.  
 
-## 9. get_left_index
+## 8. get_left_index
 insert_into_parent를 위해 right node를 left node와 같은 parent node에 연결 시키고, 새로운 parent key값을 넣기 위해 left node의 index를 찾는 것이다.  
 
 ```
@@ -171,7 +171,7 @@ while (left_index <= parent->num_keys && parent->pointers[left_index] != left)
 return left_index;
 ```  
 
-## 10. insert_into_node
+## 9. insert_into_node
 새로운 key와 pointer를 node에 집어 넣어주는 함수이다.  
   
 node에 key값이 들어갈 자리와 right가 들어갈 자리를 left_index를 이용해 확보한 후 넣어준다.  
@@ -188,10 +188,10 @@ n->num_keys++;
 return root;
 ```  
 
-## 11. cut
+## 10. cut
 길이를 절반으로 잘라주는 함수이다.
 
-## 12. find
+## 11. find
 키가 참조하는 레코드를 찾아서 반환하는 함수이다.  
 우선, 키 값이 위치할 법한 리프 노드를 find_leaf함수를 이용해서 찾는다.  
 ```c 
@@ -210,7 +210,7 @@ if (i == c->num_keys)
 return (record *)c->pointers[i];
 ```  
 
-## 13. find_leaf
+## 12. find_leaf
 지정된 키가 포함되어 있거나 포함할 수 있는 리프 노드를 리턴하는 함수이다.  
 트리가 없다면 NULL를 리턴한다.  
 ```c
