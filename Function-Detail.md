@@ -194,7 +194,9 @@ return root;
 ## 12. find
 키가 참조하는 레코드를 찾아서 반환하는 함수이다.  
 우선, 키 값이 위치할 법한 리프 노드를 find_leaf함수를 이용해서 찾는다.  
-```c node * c = find_leaf( root, key, verbose ); ```  
+```c 
+node * c = find_leaf( root, key, verbose ); 
+```  
 만약 그 리프노드가 없거나 그 리프노드에 해당 key값이 없으면 NULL을 리턴한다.
 ```c 
 if (c == NULL) return NULL;
@@ -204,7 +206,9 @@ if (i == c->num_keys)
     return NULL; 
 ```  
 아니면 키가 참조하고 있는 레코드를 리턴한다.  
-```c return (record *)c->pointers[i];```  
+```c 
+return (record *)c->pointers[i];
+```  
 
 ## 13. find_leaf
 지정된 키가 포함되어 있거나 포함할 수 있는 리프 노드를 리턴하는 함수이다.  
