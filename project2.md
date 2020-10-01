@@ -4,6 +4,7 @@ B+Tree
 ### 1. feature <hr>
 ##### 1.1. Insertion
 Insertion is a feature that inserts a key.
+View more detail, click here [insert](Function Detail)
 - call path <hr/>
 ![insertionDiagram](uploads/4305db0cf643ed815a53b84051cb9f31/insertionDiagram.png)
 
