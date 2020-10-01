@@ -17,7 +17,7 @@ View more detail, click here [insert](Function Detail#15-delete)
 #### 1.3. Merge
 - Merge는 [coalesce_nodes](Function Detail#20-coalesce_nodes)함수에서 구현되었다.
 #### 1.4. Split
-- Split은 [insert_into_leaf_after_splitting](#4-insert_into_leaf_after_splitting)과 [insert_into_node_after_splitting](#6-insert_into_node_after_splitting)함수에서 구현되었다. 
+- Split은 [insert_into_leaf_after_splitting](Function Detail#4-insert_into_leaf_after_splitting)과 [insert_into_node_after_splitting](Function Detail#6-insert_into_node_after_splitting)함수에서 구현되었다. 
 
 ## 2. design 
 
