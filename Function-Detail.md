@@ -399,9 +399,10 @@ root = delete_entry(root, n->parent, k_prime, n);
 rotation하는 함수이다.  
 
 만약 neighbor가 왼쪽에 있을 경우  
-node가 리프이면 키와 pointer(pointers[order-1]제외)들을 한칸씩 오른쪽으로 옮긴 후에 neighbor에서 맨 오른족 의 것을 가져오고  
-k_prime을 node의 [0]째 키값으로 바꿔준다.  
-node가 리프가 아니면 모든 키와 pointer을 오른쪽으로 옮기고 neighbor의 rightmost pointer과 k_prime을 node에 넣고 neighbor의 rightmost key value를 k_prime에 넣는다.  
+node가 리프이면 키와 pointer(pointers[order-1]제외)들을 한칸씩 오른쪽으로 옮긴 후에  
+neighbor에서 맨 오른족 의 것을 가져오고 k_prime을 node의 [0]째 키값으로 바꿔준다.  
+node가 리프가 아니면 모든 키와 pointer을 오른쪽으로 옮기고 neighbor의 rightmost pointer과 k_prime을 node에 넣고  
+neighbor의 rightmost key value를 k_prime에 넣는다.  
 ```c
 if (!n->is_leaf)
     n->pointers[n->num_keys + 1] = n->pointers[n->num_keys];
@@ -424,9 +425,12 @@ else {
     n->parent->keys[k_prime_index] = n->keys[0];
 }
 ```  
-만약 neighbor가 오른에 있을 경우  
-node가 리프이면 neighbor의 leftmost key와 pointer을 가져오고 neighbor의 두번째 키 값을 k_prime으로 설정하고 neighbor의 key와 pointer을 왼쪽으로 shift해준다. (neighbor->pointers[order-1]은 shift에 포함되지 않는다.)  
-node가 리프가 아니면 node에 k_prime과 neighbor의 pointers[0]를 node에 넣고 neighbor->keys[0]를 k_prime으로 설정후 왼쪽으로 shift해준다.
+만약 neighbor가 오른쪽에 있을 경우  
+node가 리프이면 neighbor의 leftmost key와 pointer을 가져오고  
+neighbor의 두번째 키 값을 k_prime으로 설정하고 neighbor의 key와 pointer을 왼쪽으로 shift해준다.  
+(neighbor->pointers[order-1]은 shift에 포함되지 않는다.)  
+node가 리프가 아니면 node에 k_prime과 neighbor의 pointers[0]를 node에 넣고  
+neighbor->keys[0]를 k_prime으로 설정후 왼쪽으로 shift해준다.  
 ```c
 if (n->is_leaf) {
     n->keys[n->num_keys] = neighbor->keys[0];
@@ -447,3 +451,5 @@ for (i = 0; i < neighbor->num_keys - 1; i++) {
 if (!n->is_leaf)
     neighbor->pointers[i] = neighbor->pointers[i + 1];
 ```  
+그 후 node와 neighbor의 num_keys값을 조정하고 root를 리턴한다.  
+
