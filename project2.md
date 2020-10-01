@@ -15,7 +15,7 @@ Insertion is a feature that inserts a key.
 - Merge는 coalesce_nodes함수에서 구현되었다.
 ##### 1.4. Split
 - Split은 redistribute_nodes함수에서 구현되었다.
-###### redistribution_nodes
+###### redistribute_nodes
     parameters : node * root, node * n, node * neighbor, int neighbor_index, int k_prime_index, int k_prime  
     1. Check whether the neighbor's position is left or right. if neighbor's position is left side, then you go 2.1. if not, you go 2.2.  
     2.1. If n is leaf
