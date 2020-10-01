@@ -139,7 +139,19 @@ splitting한 이후 자식노드들의 새 부모노드를 집어 넣어준다.
 if (parent == NULL)
     return insert_into_new_root(left, key, right);
 ```  
-
+만약 있으면 get_left_index함수를 이용해 left_index를 가져오는데 이는 parent_node에 right를 연결시키고 새로운 parent가 넣을 자리를 찾기 위함이다.  
+```c
+left_index = get_left_index(parent, left);
+```  
+만약 parent node에 자리가 있다면 insert_into_node함수를 이용해 parent key값과 right를 넣는다.  
+```c
+if (parent->num_keys < order - 1)
+    return insert_into_node(root, parent, left_index, key, right);
+```  
+자리가 없다면 다시 parent에 대해서 splitting을 한 후 집어 넣어준다.  
+```c
+return insert_into_node_after_splitting(root, parent, left_index, key, right);
+```  
 
 ## 7. insert_into_new_root
 새로운 루트노드를 만들어서 left, right node들을 pointer에 연결하는 함수이다.  
@@ -150,7 +162,7 @@ if (parent == NULL)
 새로운 노드를 만들고 할당하고 초기화하는 함수이다.  
 
 ## 9. get_left_index
-insert_into_parent를 위해 right node를 left node와 같은 parent node에 연결 시키기 위해 left node의 index를 찾는 것이다.  
+insert_into_parent를 위해 right node를 left node와 같은 parent node에 연결 시키고, 새로운 parent key값을 넣기 위해 left node의 index를 찾는 것이다.  
 
 ```
 int left_index = 0;
@@ -159,9 +171,22 @@ while (left_index <= parent->num_keys && parent->pointers[left_index] != left)
 return left_index;
 ```  
 
-## 9. insert_into_node
+## 10. insert_into_node
+새로운 key와 pointer를 node에 집어 넣어주는 함수이다.  
+  
+node에 key값이 들어갈 자리와 right가 들어갈 자리를 left_index를 이용해 확보한 후 넣어준다.  
+```c
+int i;
 
-
+for (i = n->num_keys; i > left_index; i--) {
+    n->pointers[i + 1] = n->pointers[i];
+    n->keys[i] = n->keys[i - 1];
+}
+n->pointers[left_index + 1] = right;
+n->keys[left_index] = key;
+n->num_keys++;
+return root;
+```  
 
 ## 11. cut
 길이를 절반으로 잘라주는 함수이다.
