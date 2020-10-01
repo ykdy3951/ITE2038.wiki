@@ -5,11 +5,11 @@ B+Tree
 ##### 1.1. Insertion
 Insertion is a feature that inserts a key.
 - call path <hr/>
-　　　　
+![insertion](uploads/cfca0d5f2d419ed32721ef47b5103048/insertion.png)
 
 ##### 1.2. Deletion
 - call path <hr/>
-　　　　
+![deletionDiagram](uploads/96f44013198e484adf6d27d9328bb6b2/deletionDiagram.png)
 
 ##### 1.3. Merge
 - Merge는 coalesce_nodes함수에서 구현되었다.
