@@ -7,7 +7,13 @@ Insertion is a feature that inserts a key from B+Tree.
 View more detail, click here [insert](project2/Function Detail#1-insert)
 - call path <hr/>
 ![insertionDiagram](uploads/4305db0cf643ed815a53b84051cb9f31/insertionDiagram.png)
-
+- insertion하려는 key값이 leaf노드에 있으면 find 후 종료한다.
+- insert에서 root가 없는 경우 start_new_tree로 실행하고 종료한다.  
+- insert에서 키값이 들어갈 공간이 leaf에 있으면 insert_into_leaf를 실행한다.  
+- insert에서 키값이 들어갈 공간이 leaf에 없으면 insert_into_leaf_after_splitting을 실행한다.  
+- insert_into_parent에서 기존의 parent가 없으면 insert_into_new_root를 실행한다.  
+- insert_into_parent에서 parent node에 공간이 존재하면 insert_into_node를 실행시킨다.  
+- insert_into_parent에서 parent node에 공간이 없다면 insert_into_node_after_splitting을 실행시킨다.  
 #### 1.2. Deletion
 Deletion is a feature that deletes a key from B+Tree.  
 View more detail, click here [delete](project2/Function Detail#15-delete)
