@@ -1,8 +1,8 @@
 # Milestone1
 ## 1. feature
-#### 1.0. functions
+#### 1.1. functions <hr/>
 insertion과 deletion에 사용되는 함수들은 [Function Detail](project2/Function Detail)에서 확인 할 수 있다.
-#### 1.1. Insertion
+#### 1.2. Insertion <hr/>
 Insertion is a feature that inserts a key from B+Tree.  
 View more detail, click here [insert](project2/Function Detail#1-insert)
 - call path <hr/>
@@ -18,7 +18,7 @@ View more detail, click here [insert](project2/Function Detail#1-insert)
     - parent node에 공간이 있다. [insert_into_node](project2/Function Detail#11-insert_into_node)를 실행시킨다.  
     - parent node에 공간이 없다. [insert_into_node_after_splitting](project2/Function Detail#6-insert_into_node_after_splitting)을 실행시킨다.  
 
-#### 1.2. Deletion
+#### 1.3. Deletion <hr/>
 Deletion is a feature that deletes a key from B+Tree.  
 View more detail, click here [delete](project2/Function Detail#15-delete)
 - call path <hr/>
@@ -32,11 +32,11 @@ View more detail, click here [delete](project2/Function Detail#15-delete)
   - 만족하지 않는다. -> neighbor의 키갯수와 node의 키갯수가 허용량을 넘는가?
     - 넘는다. [redistribute_nodes](project2/Function Detail#21-redistribute_nodes)를 실행한다.
     - 넘지 않는다. [coalesce_nodes](project2/Function Detail#20-coalesce_nodes)를 실행한다.
-#### 1.3. Merge
+#### 1.4. Merge <hr/>
 - Merge는 [coalesce_nodes](project2/Function Detail#20-coalesce_nodes)함수에서 구현되었다.  
 - 키 값을 제거한 후 한쪽의 키값이 너무 적어 balance를 유지 할 수 없는 상황에서 neighbor node에 자리가 있을 때 key값이 제거된 node와 합쳐주는 방식으로 작동한다.  
 
-#### 1.4. Split
+#### 1.5. Split <hr/>
 - Split은 [insert_into_leaf_after_splitting](project2/Function Detail#4-insert_into_leaf_after_splitting)과 [insert_into_node_after_splitting](project2/Function Detail#6-insert_into_node_after_splitting)함수에서 구현되었다.
 - Split은 넣으려는 키값과 기존의 모든 key와 pointer들을 한 곳에 모은 뒤 split할 부분을 찾은 후 새로운 노드와 기존노드에 재분배하는 방식으로 작동한다. 그 후 [insert_into_parent](project2/Function Detail#5-insert_into_parent)함수를 이용해 parent를 재설정해준다.  
 
