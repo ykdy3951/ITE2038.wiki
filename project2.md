@@ -41,3 +41,6 @@ View more detail, click here [delete](project2/Function Detail#15-delete)
 - Split은 넣으려는 키값과 기존의 모든 key와 pointer들을 한 곳에 모은 뒤 split할 부분을 찾은 후 새로운 노드와 기존노드에 재분배하는 방식으로 작동한다. 그 후 [insert_into_parent](project2/Function Detail#5-insert_into_parent)함수를 이용해 parent를 재설정해준다.  
 
 ## 2. design 
+필요해야하고 바꿔야할 목록은 다음과 같다.
+- 1. node struct의 수정 현재는 key값만 가지고 있다면 node에 value도 추가해야한다. (leaf노드에만 value 추가)
+- 2. 
