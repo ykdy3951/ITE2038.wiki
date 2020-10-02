@@ -16,7 +16,7 @@ View more detail, click here [delete](project2/Function Detail#15-delete)
 
 #### 1.3. Merge
 - Merge는 [coalesce_nodes](project2/Function Detail#20-coalesce_nodes)함수에서 구현되었다.  
-- 키 값을 제거한 후 한쪽의 키값이 너무 적어 balance를 유지 할 수 없을 때, neighbor node에 자리가 있을 때 key값이 제거된 node와 합쳐주는 방식으로 작동한다.
+- 키 값을 제거한 후 한쪽의 키값이 너무 적어 balance를 유지 할 수 없는 상황에서 neighbor node에 자리가 있을 때 key값이 제거된 node와 합쳐주는 방식으로 작동한다.
 #### 1.4. Split
 - Split은 [insert_into_leaf_after_splitting](project2/Function Detail#4-insert_into_leaf_after_splitting)과 [insert_into_node_after_splitting](project2/Function Detail#6-insert_into_node_after_splitting)함수에서 구현되었다.
 - Split은 넣으려는 키값과 기존의 모든 key와 pointer들을 한 곳에 모은 뒤 split할 부분을 찾은 후 새로운 노드와 기존노드에 재분배하는 방식으로 작동한다. 그 후 [insert_into_parent](project2/Function Detail#5-insert_into_parent)함수를 이용해 parent를 재설정해준다.  
