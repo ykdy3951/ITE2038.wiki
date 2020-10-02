@@ -46,5 +46,5 @@ View more detail, click here [delete](project2/Function Detail#15-delete)
   - page type은 각각의 용도에 맞게 그리고 size에 맞게 만들어야한다. (page size : 4096bytes, record(key + value) : 128(8+120)bytes
 - data file 읽기 및 쓰기를 할 수 있도록 file에서 tree로 tree에서 file로 데이터를 처리 할 수 있도록 해야한다.
 - 기존의 insert, delete 등 disk-based b+tree에 적합하게 design된 즉 file manager API가 필요하다.
-  - 적절한 pointer의 사용과 return값의 사용이 요구된다.
+  - 적절한 pointer의 사용과 return값의 사용이 요구된다. (parameter로 pointer를 전달한다.)
 - 기존의 modification 방식은 많은 disk I/O를 발생시켜 performance 상으로 안좋기 때문에 merge는 delayed merge 방식을 사용하도록 한다.
