@@ -40,7 +40,10 @@ View more detail, click here [delete](project2/Function Detail#15-delete)
 - Split은 [insert_into_leaf_after_splitting](project2/Function Detail#4-insert_into_leaf_after_splitting)과 [insert_into_node_after_splitting](project2/Function Detail#6-insert_into_node_after_splitting)함수에서 구현되었다.
 - Split은 넣으려는 키값과 기존의 모든 key와 pointer들을 한 곳에 모은 뒤 split할 부분을 찾은 후 새로운 노드와 기존노드에 재분배하는 방식으로 작동한다. 그 후 [insert_into_parent](project2/Function Detail#5-insert_into_parent)함수를 이용해 parent를 재설정해준다.  
 
-## 2. design 
+## 2. Naive designs & required changes for building on-disk b+ tree 
 필요해야하고 바꿔야할 목록은 다음과 같다.
-- 1. node struct의 수정 현재는 key값만 가지고 있다면 node에 value도 추가해야한다. (leaf노드에만 value 추가)
-- 2. 
+- 1. page type을 추가 및 각각의 용도에 맞게 설계해야한다. (Header page, Free page, Leaf page, Internal page) 
+  - page type은 각각의 용도에 맞게 size에 맞게 만들어야한다. (page size : 4096bytes, record(key + value) : 128(8+120)bytes
+- 2. 또한 기존의 insert, delete 등 disk-based b+tree에 적합하게 design된 즉 file manager API가 필요하다.
+- 3. 또한 기존의 modification 방식은 굉장히 무겁기 때문에 
+- 4. 
