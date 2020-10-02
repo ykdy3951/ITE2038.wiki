@@ -42,8 +42,7 @@ View more detail, click here [delete](project2/Function Detail#15-delete)
 
 ## 2. Naive designs & required changes for building on-disk b+ tree 
 필요해야하고 바꿔야할 목록은 다음과 같다.
-- 1. page type을 추가 및 각각의 용도에 맞게 설계해야한다. (Header page, Free page, Leaf page, Internal page) 
+- page type을 추가 및 각각의 용도에 맞게 설계해야한다. (Header page, Free page, Leaf page, Internal page) 
   - page type은 각각의 용도에 맞게 size에 맞게 만들어야한다. (page size : 4096bytes, record(key + value) : 128(8+120)bytes
-- 2. 또한 기존의 insert, delete 등 disk-based b+tree에 적합하게 design된 즉 file manager API가 필요하다.
-- 3. 또한 기존의 modification 방식은 굉장히 무겁기 때문에 
-- 4. 
+- 기존의 insert, delete 등 disk-based b+tree에 적합하게 design된 즉 file manager API가 필요하다.
+- 기존의 modification 방식은 매번 바꿔주는 방식이라 performance 상으로 안좋기 때문에 merge는 delayed merge 방식을 사용하도록 한다.
