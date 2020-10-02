@@ -7,29 +7,31 @@ Insertion is a feature that inserts a key from B+Tree.
 View more detail, click here [insert](project2/Function Detail#1-insert)
 - call path <hr/>
 ![insertionDiagram](uploads/4305db0cf643ed815a53b84051cb9f31/insertionDiagram.png)
-- insertion하려는 key값이 leaf노드에 있으면 find 후 종료한다.
-- insert에서 root가 없는 경우 start_new_tree로 실행하고 종료한다.  
-- insert에서 키값이 들어갈 공간이 leaf에 있는가? 
-  - 공간이 있다. insert_into_leaf를 실행한다.  
-  - 공간이 없다. insert_into_leaf_after_splitting을 실행한다.  
-- insert_into_parent에서 기존의 parent가 있는가? 
-  - 기존의 parent가 없다. insert_into_new_root를 실행한다.  
-  - 기존의 parent가 있다. insert_into_parent에서 parent node에 공간이 존재하는가? 
-    - parent node에 공간이 있다. insert_into_node를 실행시킨다.  
-    - parent node에 공간이 없다. insert_into_node_after_splitting을 실행시킨다.  
+- [insert](project2/Function Detail#1-insert)에서 insertion하려는 key값이 leaf노드에 있으면 종료한다.
+- [insert](project2/Function Detail#1-insert)에서 root가 없는 경우 [start_new_tree](project2/Function Detail#2-start_new_tree)로 실행하고 종료한다.  
+- [insert](project2/Function Detail#1-insert)에서 키값이 들어갈 공간이 leaf에 있는가? 
+  - 공간이 있다. [insert_into_leaf](project2/Function Detail#3-insert_into_leaf)를 실행한다.  
+  - 공간이 없다. [insert_into_leaf_after_splitting](project2/Function Detail#4-insert_into_leaf_after_splitting)을 실행한다.  
+- [insert_into_parent](project2/Function Detail#5-insert_into_parent)에서 기존의 parent가 있는가? 
+  - 기존의 parent가 없다. [insert_into_new_root](project2/Function Detail#7-insert_into_new_root)를 실행한다.  
+  - 기존의 parent가 있다. 그렇다면 parent node에 공간이 존재하는가? 
+    - parent node에 공간이 있다. [insert_into_node](project2/Function Detail#11-insert_into_node)를 실행시킨다.  
+    - parent node에 공간이 없다. [insert_into_node_after_splitting](project2/Function Detail#6-insert_into_node_after_splitting)을 실행시킨다.  
 
 #### 1.2. Deletion
 Deletion is a feature that deletes a key from B+Tree.  
 View more detail, click here [delete](project2/Function Detail#15-delete)
 - call path <hr/>
 ![deletionDiagram](uploads/96f44013198e484adf6d27d9328bb6b2/deletionDiagram.png)
-- delete에서 제거하려는 키값이 Tree에 존재하면 delete_entry를 실행한다.  
-- delete_entry에서 제거된 키값이 들어있던 node가 root면 adjust_root를 실행시킨다.  
-- delete_entry에서 제거된 키값이 들어있는 node가 최소키 갯수를 만족하는가?
-  - 만족한다. delete_entry를 종료한다.
+- [delete](project2/Function Detail#15-delete)에서 제거하려는 키값이 Tree에 존재하는가? 
+  - 존재한다. [delete_entry](project2/Function Detail#16-delete_entry)를 실행한다.  
+  - 존재하지 않는다. [delete](project2/Function Detail#15-delete)를 종료한다.
+- [delete_entry](project2/Function Detail#16-delete_entry)에서 제거된 키값이 들어있던 node가 root면 [adjust_root](project2/Function Detail#18-adjust_root)를 실행시킨다.  
+- [delete_entry](project2/Function Detail#16-delete_entry)에서 제거된 키값이 들어있는 node가 최소키 갯수를 만족하는가?
+  - 만족한다. [delete_entry](project2/Function Detail#16-delete_entry)를 종료한다.
   - 만족하지 않는다. -> neighbor의 키갯수와 node의 키갯수가 허용량을 넘는가?
-    - 넘는다. redistribute_nodes를 실행한다.
-    - 넘지 않는다. coalesce_nodes를 실행한다.
+    - 넘는다. [redistribute_nodes](project2/Function Detail#21-redistribute_nodes)를 실행한다.
+    - 넘지 않는다. [coalesce_nodes](project2/Function Detail#20-coalesce_nodes)를 실행한다.
 #### 1.3. Merge
 - Merge는 [coalesce_nodes](project2/Function Detail#20-coalesce_nodes)함수에서 구현되었다.  
 - 키 값을 제거한 후 한쪽의 키값이 너무 적어 balance를 유지 할 수 없는 상황에서 neighbor node에 자리가 있을 때 key값이 제거된 node와 합쳐주는 방식으로 작동한다.  
