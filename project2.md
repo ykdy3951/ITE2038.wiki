@@ -9,23 +9,33 @@ View more detail, click here [insert](project2/Function Detail#1-insert)
 ![insertionDiagram](uploads/4305db0cf643ed815a53b84051cb9f31/insertionDiagram.png)
 - insertion하려는 key값이 leaf노드에 있으면 find 후 종료한다.
 - insert에서 root가 없는 경우 start_new_tree로 실행하고 종료한다.  
-- insert에서 키값이 들어갈 공간이 leaf에 있으면 insert_into_leaf를 실행한다.  
-- insert에서 키값이 들어갈 공간이 leaf에 없으면 insert_into_leaf_after_splitting을 실행한다.  
-- insert_into_parent에서 기존의 parent가 없으면 insert_into_new_root를 실행한다.  
-- insert_into_parent에서 parent node에 공간이 존재하면 insert_into_node를 실행시킨다.  
-- insert_into_parent에서 parent node에 공간이 없다면 insert_into_node_after_splitting을 실행시킨다.  
+- insert에서 키값이 들어갈 공간이 leaf에 있는가? 
+  - 공간이 있다. insert_into_leaf를 실행한다.  
+  - 공간이 없다. insert_into_leaf_after_splitting을 실행한다.  
+- insert_into_parent에서 기존의 parent가 있는가? 
+  - 기존의 parent가 없다. insert_into_new_root를 실행한다.  
+  - 기존의 parent가 있다. insert_into_parent에서 parent node에 공간이 존재하는가? 
+    - parent node에 공간이 있다. insert_into_node를 실행시킨다.  
+    - parent node에 공간이 없다. insert_into_node_after_splitting을 실행시킨다.  
+
 #### 1.2. Deletion
 Deletion is a feature that deletes a key from B+Tree.  
 View more detail, click here [delete](project2/Function Detail#15-delete)
 - call path <hr/>
 ![deletionDiagram](uploads/96f44013198e484adf6d27d9328bb6b2/deletionDiagram.png)
-
+- delete에서 제거하려는 키값이 Tree에 존재하면 delete_entry를 실행한다.  
+- delete_entry에서 제거된 키값이 들어있던 node가 root면 adjust_root를 실행시킨다.  
+- delete_entry에서 제거된 키값이 들어있는 node가 최소키 갯수를 만족하는가?
+  - 만족한다. delete_entry를 종료한다.
+  - 만족하지 않는다. -> neighbor의 키갯수와 node의 키갯수가 허용량을 넘는가?
+    - 넘는다. redistribute_nodes를 실행한다.
+    - 넘지 않는다. coalesce_nodes를 실행한다.
 #### 1.3. Merge
 - Merge는 [coalesce_nodes](project2/Function Detail#20-coalesce_nodes)함수에서 구현되었다.  
-- 키 값을 제거한 후 한쪽의 키값이 너무 적어 balance를 유지 할 수 없는 상황에서 neighbor node에 자리가 있을 때 key값이 제거된 node와 합쳐주는 방식으로 작동한다.
+- 키 값을 제거한 후 한쪽의 키값이 너무 적어 balance를 유지 할 수 없는 상황에서 neighbor node에 자리가 있을 때 key값이 제거된 node와 합쳐주는 방식으로 작동한다.  
+
 #### 1.4. Split
 - Split은 [insert_into_leaf_after_splitting](project2/Function Detail#4-insert_into_leaf_after_splitting)과 [insert_into_node_after_splitting](project2/Function Detail#6-insert_into_node_after_splitting)함수에서 구현되었다.
 - Split은 넣으려는 키값과 기존의 모든 key와 pointer들을 한 곳에 모은 뒤 split할 부분을 찾은 후 새로운 노드와 기존노드에 재분배하는 방식으로 작동한다. 그 후 [insert_into_parent](project2/Function Detail#5-insert_into_parent)함수를 이용해 parent를 재설정해준다.  
-## 2. design 
 
-## 3. sources
+## 2. design 
