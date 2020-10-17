@@ -203,5 +203,12 @@ int open_table(char *path_name)
 - open_table도 디스크와 직접 연결되는 함수이므로 file.c에 작성을 하였다.
 
 ## 3. find, insert, delete
-
+### 3.1 find
+- 변화된 부분
+### 3.2 insert
+### 3.3 delete
 ## 4. delayed merge
+
+## 5. 부가적인 함수
+
+## 6. 고민했던 부분
