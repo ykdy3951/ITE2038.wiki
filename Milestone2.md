@@ -211,6 +211,6 @@ int open_table(char *path_name)
 - delete라는 기능은 db_delete에서 구현을 하였는데 우선적으로 db_find를 통해서 file(disk)에 해당 키값이 있는지 탐색을 한 후에 있으면 delete하도록 하였다. 우선 지울 때 키값이 0개가 되면 redistribute_nodes, coalesce_nodes함수를 실행을 하는데 이 때 필요한 게 neighbor의 위치이다. neighbor의 위치랑 인덱스를 위해서 Direction_data type을 새로 만들었으며 get_neighbor_index의 return 값을 이 type으로 하여 neighbor의 인덱스와 왼쪽에 있는지 오른 쪽에 있는지 리턴하도록 하였다. 또한 이 return 값을 이용해서 k_prime_index와 k_prime 값을 찾아서 redistribute_nodes, coalesce_nodes함수의 parameter로 사용하도록 하였다.
 ## 4. delayed merge
 - delayed merge에 대한 고민을 많이 했는데, 나는 key 값이 0이되면 기본적으로 merge를 실행하도록 하였으며 만약 capacity의 문제가 발생하였으면 redistribute_nodes를 실행하도록 하였다.
-## 6. 고민했던 부분
+## 5. 고민했던 부분
 - insert에서 처음에는 page_t *을 return type으로 설정하고 db_insert에서만 read, write를 하려고 하였더니 split등에서 많은 문제가 발생하였다. 그래서 int type을 return값으로 하기로 설계를 다시했다. 
 - 설계한 대로 만들다 보니 여러 malloc, free관련 한 문제들이 발생하였다. 이를 잘 못 설계할경우 계속해서 split이 발생하게 되면 할당관련한 문제들이 생겨나기 때문에 이를 위한 설계가 중요함을 알게 되었다.
