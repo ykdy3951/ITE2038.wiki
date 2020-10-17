@@ -1,2 +1,3 @@
 # Home
-## [project2](project2)
+## project2
+[Milestone1](project2)
