@@ -204,11 +204,13 @@ int open_table(char *path_name)
 
 ## 3. find, insert, delete
 ### 3.1 find
-- 변화된 부분
+- 변화된 부분 : 우선 기존의 find대신에 api인 db_find로 만들게 되었으며 find_leaf를 통해서 key값이 있을 만한 페이지를 받아서 그 페이지에 키가 있는 지 체크를 하는 함수이다. find_leaf는 적절한 페이지를 찾기 위해서 file_read_page함수를 지속적으로 사용하면서 찾아가도록 하였다.
 ### 3.2 insert
+- insert기능은 db_insert에서 구현을 하였는데, insert에서는 db_find를 이용해서 키가 있는지 확인을 한 뒤에 insert를 하는데 ```string.h```를 include를 시켜서 strcpy함수를 이용해서 value를 넣도록 하였다. insert 내부에서 돌아가는 함수들의 return 값을 int로 하여 제대로 실행이 되었으면 0을 아니면 1을 리턴하도록 하였다. 
 ### 3.3 delete
+- delete라는 기능은 db_delete에서 구현을 하였는데 우선적으로 db_find를 통해서 file(disk)에 해당 키값이 있는지 탐색을 한 후에 있으면 delete하도록 하였다. 우선 지울 때 키값이 0개가 되면 redistribute_nodes, coalesce_nodes함수를 실행을 하는데 이 때 필요한 게 neighbor의 위치이다. neighbor의 위치랑 인덱스를 위해서 Direction_data type을 새로 만들었으며 get_neighbor_index의 return 값을 이 type으로 하여 neighbor의 인덱스와 왼쪽에 있는지 오른 쪽에 있는지 리턴하도록 하였다. 또한 이 return 값을 이용해서 k_prime_index와 k_prime 값을 찾아서 redistribute_nodes, coalesce_nodes함수의 parameter로 사용하도록 하였다.
 ## 4. delayed merge
-
-## 5. 부가적인 함수
-
+- delayed merge에 대한 고민을 많이 했는데, 나는 key 값이 0이되면 기본적으로 merge를 실행하도록 하였으며 만약 capacity의 문제가 발생하였으면 redistribute_nodes를 실행하도록 하였다.
 ## 6. 고민했던 부분
+- insert에서 처음에는 page_t *을 return type으로 설정하고 db_insert에서만 read, write를 하려고 하였더니 split등에서 많은 문제가 발생하였다. 그래서 int type을 return값으로 하기로 설계를 다시했다. 
+- 설계한 대로 만들다 보니 여러 malloc, free관련 한 문제들이 발생하였다. 이를 잘 못 설계할경우 계속해서 split이 발생하게 되면 할당관련한 문제들이 생겨나기 때문에 이를 위한 설계가 중요함을 알게 되었다.
