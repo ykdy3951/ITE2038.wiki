@@ -214,3 +214,17 @@ int open_table(char *path_name)
 ## 5. 고민했던 부분
 - insert에서 처음에는 page_t *을 return type으로 설정하고 db_insert에서만 read, write를 하려고 하였더니 split등에서 많은 문제가 발생하였다. 그래서 int type을 return값으로 하기로 설계를 다시했다. 
 - 설계한 대로 만들다 보니 여러 malloc, free관련 한 문제들이 발생하였다. 이를 잘 못 설계할경우 계속해서 split이 발생하게 되면 할당관련한 문제들이 생겨나기 때문에 이를 위한 설계가 중요함을 알게 되었다.
+- test 방법 : 내가 만든, 설계한 함수들이 제대로 동작하는 지 확인 해야 했고 그러기 위해서 order 값을 줄여서 테스트를 하였다. leaf, branch order값이 테스트하기엔 너무 큰 관계로 줄여서 테스트를 하였고 동작을 하는지 확인하였다.
+## 6. 부가적인 함수
+- ```void printAll();``` : tree 형태로 전체의 leaf, internal page를 출력하는 함수이다. Queue 자료구조를 새롭게 ```bpt.h```에 만들어서 사용을 하였으며 Queue를 이용해서 tree 형태로 출력하였다.
+- ```void print_leaf();``` : leaf 끼리는 right_sibling_number로 연결되어야 하므로 이를 확인하기 위해 만든 함수이다.
+- ```void free_print();``` : free page의 number를 출력하는 함수이다. free page 끼리도 next free page number로 list처럼 연결 되어 있으므로 free page끼리 잘 연결되어있는지 확인을 위한 함수이다.
+## 7. main
+- open <pathname> : pathname 에 해당하는 파일을 열거나 파일이 없으면 새롭게 파일을 만들어 주는 함수이다.
+- insert <key> <value> : 해당 key 값이 파일에 없으면 key, value를 적절한 위치에 넣어주는 함수이다.
+- find <key> : 해당 key가 file에 있는지 check 하는 함수이다.
+- delete <key> : 해당 key가 file에 존재하면 key값을 제거하는 함수이다.
+- print : printAll 함수를 실행한다.
+- leaf : print_leaf 함수를 실행한다.
+- free : free_print 함수를 실행한다.
+- quit : main을 종료하는 함수이다.
