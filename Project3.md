@@ -45,4 +45,20 @@ typedef struct tableStruct
 
 
 ## 추가된 함수
- 
+ buffer manager layer는 File, index manager layer 사이에 들어 가므로 상호에 연결을 위해 그리고 layered Architecture에 맞게 index manager layer에서 file에 접근하려면 buffer manager layer의 api를 중간에 거쳐야만 하므로 추가적인 함수 (API)들이 필요하게 되었다.
+- ```int buf_read_page(int table_id, pagenum_t pagenum);``` : buffer에서 page를 읽어오는 함수이다.
+- ```int buf_write_page(int buffer_index);``` : 
+- ```int buf_get_page(int buffer_index, int table_id, pagenum_t pagenum);``` : file에서 buffer로 page를 가져오는 함수이다.
+- ```int buf_put_page(int index);``` : buffer에서 file로 page를 넣는 함수이다.
+- ```void buf_free_page(int table_id, pagenum_t pagenum);``` : page를 free page로 만드는 함수이다.
+- ```int buf_alloc_page(int table_id);``` : 새로은 page를 할당하는 함수이다.
+
+## 변경된 점
+- 기본적으로 여러 table (현재 project에서는 최대 10개의 table)을 다루어야 하므로 거의 모든 함수의 parameter에 unique table id가 들어가게 되었다.
+- buffer의 index를 기억하는게 중요해졌다. 어디에 넣을 것인지 다시 탐색을 한다면 굉장히 오랜시간이 걸릴 것으로 판단하였다. (하지만 buffer_header의 head부분 부터 읽거나, hash table을 사용하면 조금 더 발전 시킬 수 있을 것 같다.)
+
+
+##
+
+
+
