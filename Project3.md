@@ -57,8 +57,15 @@ typedef struct tableStruct
 - 기본적으로 여러 table (현재 project에서는 최대 10개의 table)을 다루어야 하므로 거의 모든 함수의 parameter에 unique table id가 들어가게 되었다.
 - buffer의 index를 기억하는게 중요해졌다. 어디에 넣을 것인지 다시 탐색을 한다면 굉장히 오랜시간이 걸릴 것으로 판단하였다. (하지만 buffer_header의 head부분 부터 읽거나, hash table을 사용하면 조금 더 발전 시킬 수 있을 것 같다.)
 
+## Buffer Manager LRU 방식의 구현
+- LRU를 나는 doubly linked list 방식으로 구현을 했는데 head 부분이 가장 최근에 사용한 buffer의 index이고 tail 부분이 가장 나중에 사용한 buffer의 index로 하였으며 head와 tail은 buffer의 header인 buf_header에 저장하도록 하였다.
 
-##
+## Table 관리
+- Shutdown하기 전 Table을 open했다가 close된 후 다시 열었을 때 같은 unique table id를 가져야 하므로 이를 위해서 새로운 structure을 만들었고 거기에 path name을 저장하여 기억하도록 하였다.
+- 또한 table structure에 open의 횟수를 저장하도록 하여 10개가 넘지 않도록 하였다.
 
-
-
+## 고민했던 부분
+### is_pinned
+- 만약 모든 buffer가 is_pinned인 경우 : 만약 모든 buffer가 is_pinned가 되어있으면 ```exit(1);```을 하여 종료를 하도록 하는게 좋다고 판단을 하여서 그렇게 작동하도록 하였다.
+### buffer의 빈공간
+- buffer의 빈공간을 linear search로 찾을 까 생각해 봤었는데 고민하던중 page의 free_page 관리 기법이 생각이 났고 buffer header에 이를 linked list를 이용해서 관리하도록 하였다.
