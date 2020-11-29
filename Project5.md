@@ -35,6 +35,24 @@ extern int global_trx_id;
 extern pthread_mutex_t trx_mgr_latch;
 extern unordered_map<int, trx_t *> trx_table;
 
+class undo_log_t
+{
+public:
+    int64_t key;
+    char *prev;
+    undo_log_t(int64_t key)
+    {
+        this->key = key;
+        prev = NULL;
+    }
+    undo_log_t(int64_t key, char *value)
+    {
+        this->key = key;
+        prev = (char *)malloc(120);
+        strcpy(prev, value);
+    }
+};
+
 ```
 - trx를 위한 hash table이 필요하므로 trx_t을 만들어 trx_t*를 entry로 하는 hash table을 생성을 하였다.
 - trx의 작동 순서는 다음과 같다.
@@ -45,6 +63,8 @@ extern unordered_map<int, trx_t *> trx_table;
       - (```trx_abort```) 
   - ```trx_commit```
     - ```lock_release```
+- ```undo_log_t``` : 이 class는 deadlock이 발생하여 rollback을 해야하는 경우가 발생을 하였을 때 값을 변경하기전에 이 공간에 백업을 시키는 용도로 사용이되는 공간이다.
+  - 외부에 새로운 변수에 담는 것보다 lock_t의 멤버로 넣는게 접근이 더 낫다고 판단하였고 그렇기에 lock_t의 멤버로 undo_log_t *를 넣게 되었다.
 ## 3. lock mode
 - lock mode는 2가지가 있다.
 ### 3.1. SHARED mode
@@ -371,6 +391,28 @@ bool deadlock_detect(int trx_id)
 ```
 ## 5. abort and rollback
 - deadlock이 발생하면 abort를 시켜야하는데 이를 위해서 trx_abort라는 함수를 만들었다. 
+- rollback을 위해서 이전의 값을 저장하고 있는 공간이 필요하다고 생각을 했는데 lock_t 의 멤버 변수로 undo_log_t *log를 만들어서 넣게 되었다.
+  - undo_log_t
+```c
+class undo_log_t
+{
+public:
+    int64_t key;
+    char *prev;
+    undo_log_t(int64_t key)
+    {
+        this->key = key;
+        prev = NULL;
+    }
+    undo_log_t(int64_t key, char *value)
+    {
+        this->key = key;
+        prev = (char *)malloc(120);
+        strcpy(prev, value);
+    }
+};
+```
+- log를 생성하여 이전의 값을 여기에 저장을 하고 abort가 될 경우 여기에 있는 값을 buffer에 저장하는 방식으로 작동이 되도록 하였다.
 ```c
 void trx_abort(int trx_id)
 {
