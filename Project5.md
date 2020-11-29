@@ -47,7 +47,7 @@ extern unordered_map<int, trx_t *> trx_table;
     - ```lock_release```
 ## 3. lock mode
 - lock mode는 2가지가 있다.
-- 1. SHARED mode
+### 3.1. SHARED mode
   - SHARED mode에 해당하는 함수는 db_find이다.
 - ```int db_find(int table_id, int64_t key, char* ret_val, int trx_id)```
 ```c
@@ -167,7 +167,7 @@ int db_find(int table_id, int64_t key, char *ret_val, int trx_id)
 ```
   - 기존에 db_find를 사용하고 있는 함수들을 위해서 ```trx_id```를 default parameter로 설정을 하였다.
      
-- 2. EXCLUSIVE mode
+### 3.2. EXCLUSIVE mode
   - EXCLUSIVE mode에 해당하는 함수는 db_update이다.
 - ```int db_update(int table_id, int64_t key, char* values, int trx_id)```
 ```c
