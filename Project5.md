@@ -5,7 +5,47 @@
   - db_find : SHARED mode
   - db_update : EXCLUSIVE mode
 - 또한 이번 project에서 중요한 것은 deadlock detection 및 transaction abort를 해야하는데 이 부분이 가장 중요할 것으로 보인다.
-## 2. lock mode
+## 2. structure
+- 다음은 새롭게 만들어진 구조체들이다.
+```c
+class trx_t
+{
+public:
+    int trx_id;
+    // vector<lock_t *> trx_list;
+    lock_t *trx_head;
+    lock_t *trx_tail;
+    bool is_aborted;
+    trx_t()
+    {
+        trx_id = 0;
+        trx_head = NULL;
+        trx_tail = NULL;
+        is_aborted = false;
+    }
+    trx_t(int trx_id)
+    {
+        trx_id = trx_id;
+        trx_head = NULL;
+        trx_tail = NULL;
+        is_aborted = false;
+    }
+};
+extern int global_trx_id;
+extern pthread_mutex_t trx_mgr_latch;
+extern unordered_map<int, trx_t *> trx_table;
+
+```
+- trx를 위한 hash table이 필요하므로 trx_t을 만들어 trx_t*를 entry로 하는 hash table을 생성을 하였다.
+- trx의 작동 순서는 다음과 같다.
+- ```trx_begin```
+  - ```db_find``` or ```db_update```
+    - ```lock_acquire```
+      - ```deadlock_detect```
+    - (```trx_abort```) 
+- ```trx_commit```
+  - ```lock_release```
+## 3. lock mode
 - lock mode는 2가지가 있다.
 - 1. SHARED mode
   - SHARED mode에 해당하는 함수는 db_find이다.
@@ -231,9 +271,10 @@ int db_update(int table_id, int64_t key, char *values, int trx_id)
 }
 
 ```
-## 3. deadlock detect
+## 4. deadlock detect
 - deadlock을 찾는 것은 내 생각에는 방향성이 있는 graph에서 cycle을 찾는 것과 같다고 생각을 했고 dfs 알고리즘을 통해서 cycle을 찾는 방식으로 deadlock을 찾았다.
 - 우선 deadlock_detect함수에서 필요한 graph 및 변수들을 생성을 한 후에 dfs 함수를 실행시켜 cycle을 찾는 방식으로 진행을 하게 되었다.
+- deadlock_detect 함수는 lock_aquire시 check하는 형식으로 진행이 되며 만약 deadlock이 있으면 lock_state를 ABORT로 설정을 하고 trx_abort 함수를 실행하게 된다.
 ```c
 bool dfs(int start, vector<int> *graph, int vst[])
 {
@@ -328,7 +369,7 @@ bool deadlock_detect(int trx_id)
     return result;
 }
 ```
-## 4. abort and rollback
+## 5. abort and rollback
 - deadlock이 발생하면 abort를 시켜야하는데 이를 위해서 trx_abort라는 함수를 만들었다. 
 ```c
 void trx_abort(int trx_id)
