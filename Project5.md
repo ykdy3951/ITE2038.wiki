@@ -38,13 +38,13 @@ extern unordered_map<int, trx_t *> trx_table;
 ```
 - trx를 위한 hash table이 필요하므로 trx_t을 만들어 trx_t*를 entry로 하는 hash table을 생성을 하였다.
 - trx의 작동 순서는 다음과 같다.
-- ```trx_begin```
-  - ```db_find``` or ```db_update```
-    - ```lock_acquire```
-      - ```deadlock_detect```
-    - (```trx_abort```) 
-- ```trx_commit```
-  - ```lock_release```
+  - ```trx_begin```
+    - ```db_find``` or ```db_update```
+      - ```lock_acquire```
+        - ```deadlock_detect```
+      - (```trx_abort```) 
+  - ```trx_commit```
+    - ```lock_release```
 ## 3. lock mode
 - lock mode는 2가지가 있다.
 - 1. SHARED mode
