@@ -285,11 +285,11 @@ int db_update(int table_id, int64_t key, char *values, int trx_id)
         }
     }
     strcpy(page->records[i].value, values);
+    buf[buffer_idx].is_dirty = 1;
     buf_write_page(buffer_idx);
 
     return success;
 }
-
 ```
 ## 4. deadlock detect
 - deadlock을 찾는 것은 내 생각에는 방향성이 있는 graph에서 cycle을 찾는 것과 같다고 생각을 했고 dfs 알고리즘을 통해서 cycle을 찾는 방식으로 deadlock을 찾았다.
@@ -321,7 +321,6 @@ bool dfs(int start, vector<int> *graph, int vst[])
 bool deadlock_detect(int trx_id)
 {
     pthread_mutex_lock(&trx_mgr_latch);
-
     if (trx_table.find(trx_id) == trx_table.end())
     {
         pthread_mutex_unlock(&trx_mgr_latch);
@@ -332,7 +331,6 @@ bool deadlock_detect(int trx_id)
     lock_t *temp = temp_entry->trx_tail;
     // unordered_map<int, vector<int>> graph;
     vector<int> *graph = new vector<int>[global_trx_id + 1];
-    vector<int> idx;
 
     int *vst = new int[global_trx_id + 1];
     bool result = false;
@@ -359,30 +357,31 @@ bool deadlock_detect(int trx_id)
     while (temp)
     {
         lock_t *prev = temp->prev;
-        graph[trx_id].push_back(temp->owner_trx_id);
+        if (find(graph[trx_id].begin(), graph[trx_id].end(), temp->owner_trx_id) == graph[trx_id].end())
+        {
+            graph[trx_id].push_back(temp->owner_trx_id);
+        }
         temp = prev;
     }
-    idx.push_back(trx_id);
-
     temp = temp_entry->trx_head;
     while (temp != temp_entry->trx_tail)
     {
         lock_t *loop = temp->sentinel->tail;
         while (loop->owner_trx_id != trx_id)
         {
-            lock_t *prev = temp->prev;
-            idx.push_back(loop->owner_trx_id);
-            graph[loop->owner_trx_id].push_back(prev->owner_trx_id);
+            lock_t *prev = loop->prev;
+            if (find(graph[loop->owner_trx_id].begin(), graph[loop->owner_trx_id].end(), temp->owner_trx_id) == graph[loop->owner_trx_id].end())
+            {
+                graph[loop->owner_trx_id].push_back(trx_id);
+            }
             loop = prev;
         }
         temp = temp->trx_next_lock;
     }
-
-    // erase duplicate
-    sort(idx.begin(), idx.end());
-    idx.erase(unique(idx.begin(), idx.end()), idx.end());
-
+    // cout << 1 << endl
+    //      << endl;
     result = dfs(trx_id, graph, vst);
+
     delete[] vst;
     delete[] graph;
     pthread_mutex_unlock(&trx_mgr_latch);
