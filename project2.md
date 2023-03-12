@@ -1,7 +1,7 @@
 # Milestone1
 ## 1. feature
 #### 1.1. functions <hr/>
-insertion과 deletion에 사용되는 함수들은 [Function Detail](../Function Detail)에서 확인 할 수 있다.
+insertion과 deletion에 사용되는 함수들은 [Function Detail](Function Detail)에서 확인 할 수 있다.
 #### 1.2. Insertion <hr/>
 Insertion is a feature that inserts a key from B+Tree.  
 View more detail, click here [insert](project2/Function Detail#1-insert)
