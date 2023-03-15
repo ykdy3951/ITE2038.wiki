@@ -7,8 +7,8 @@ Insertion is a feature that inserts a key from B+Tree.
 View more detail, click here [insert](https://github.com/ykdy3951/ITE2038/wiki/Function-Detail#1-insert)
 - call path <hr/>
 ![insertionDiagram](uploads/4305db0cf643ed815a53b84051cb9f31/insertionDiagram.png)
-- [insert](project2/Function Detail#1-insert)에서 insertion하려는 key값이 leaf노드에 있으면 종료한다.
-- [insert](project2/Function Detail#1-insert)에서 root가 없는 경우 [start_new_tree](https://github.com/ykdy3951/ITE2038/wiki/Function-Detail#2-start_new_tree)로 실행하고 종료한다.  
+- [insert](https://github.com/ykdy3951/ITE2038/wiki/Function Detail#1-insert)에서 insertion하려는 key값이 leaf노드에 있으면 종료한다.
+- [insert](https://github.com/ykdy3951/ITE2038/wiki/Function Detail#1-insert)에서 root가 없는 경우 [start_new_tree](https://github.com/ykdy3951/ITE2038/wiki/Function-Detail#2-start_new_tree)로 실행하고 종료한다.  
 - [insert](https://github.com/ykdy3951/ITE2038/wiki/Function-Detail#1-insert)에서 키값이 들어갈 공간이 leaf에 있는가? 
   - 공간이 있다. [insert_into_leaf](https://github.com/ykdy3951/ITE2038/wiki/Function-Detail#3-insert_into_leaf)를 실행한다.  
   - 공간이 없다. [insert_into_leaf_after_splitting](https://github.com/ykdy3951/ITE2038/wiki/Function-Detail#4-insert_into_leaf_after_splitting)을 실행한다.  
